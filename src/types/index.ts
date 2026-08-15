@@ -65,6 +65,23 @@ export interface PaginatedResponse<T> {
   totalPages: number;
 }
 
+// --- Tipos del módulo de Departamentos ---
+
+export type DepartmentStatus = "active" | "inactive";
+
+export interface Department {
+  id: number;
+  nombre: string;
+  encargado: string;
+  cantidadEmpleados: number;
+  presupuesto: number;
+  ubicacion: string;
+  estado: DepartmentStatus;
+}
+
+export type CreateDepartmentDto = Omit<Department, "id">;
+export type UpdateDepartmentDto = Partial<CreateDepartmentDto>;
+
 // --- Tipos de navegación ---
 
 export interface NavItem {
